@@ -1,6 +1,6 @@
 ---
 title: Propriété Cron
-description: Consultez des exemples de configuration de la propriété « crons » dans le fichier de configuration de l’application [!DNL Commerce].
+description: Consultez des exemples sur la façon de configurer la propriété « crons » dans le fichier de configuration de l’application [!DNL Commerce].
 feature: Cloud, Configuration
 exl-id: ff176cb1-5b6c-48a0-ad3c-56cc1d606c97
 TQID: 'https://experienceleague.adobe.com/E7qXe1VmZezG9AqJ2rchTUmbTibU0pNaGdqb00MkcXo'
@@ -27,11 +27,11 @@ ht-degree: 0%
 ---
 # Propriété Cron
 
-Adobe Commerce utilise la propriété `crons` pour planifier des activités répétitives. Il est idéal pour planifier l’exécution d’une tâche spécifique à certains moments de la journée. En raison de la nature des environnements en lecture seule, une seule tâche cron peut s’exécuter à la fois sur l’instance web pour Adobe Commerce dans les projets d’infrastructure cloud. Il est recommandé de ventiler les tâches de longue durée en tâches plus petites et en file d’attente. Vous pouvez également créer une [&#x200B; instance de travail &#x200B;](workers-property.md).
+Adobe Commerce utilise la propriété `crons` pour planifier des activités répétitives. Il est idéal pour planifier l’exécution d’une tâche spécifique à certains moments de la journée. En raison de la nature des environnements en lecture seule, une seule tâche cron peut s’exécuter à la fois sur l’instance web pour Adobe Commerce dans les projets d’infrastructure cloud. Il est recommandé de ventiler les tâches de longue durée en tâches plus petites et en file d’attente. Vous pouvez également créer une [instance de travail](workers-property.md).
 
-Adobe vous recommande d’exécuter `crons` en tant que [propriétaire du système de fichiers](https://experienceleague.adobe.com/fr/docs/commerce-operations/installation-guide/prerequisites/file-system/configure-permissions). N’exécutez __ `crons` en tant que `root` ou utilisateur du serveur web.
+Adobe vous recommande d’exécuter `crons` en tant que [propriétaire du système de fichiers](https://experienceleague.adobe.com/fr/docs/commerce-operations/installation-guide/prerequisites/file-system/configure-permissions). N’exécutez _pas_ `crons` en tant que `root` ou en tant qu’utilisateur du serveur web.
 
-Cette configuration est différente des déploiements sur site d’Adobe Commerce, qui comportent plusieurs tâches cron par défaut. Voir [Configuration des tâches cron](https://experienceleague.adobe.com/fr/docs/commerce-operations/configuration-guide/cli/configure-cron-jobs) dans le _Guide de configuration_.
+Cette configuration est différente des déploiements sur site d’Adobe Commerce, qui comportent plusieurs tâches cron par défaut. Consultez la section [Configuration des tâches cron](https://experienceleague.adobe.com/fr/docs/commerce-operations/configuration-guide/cli/configure-cron-jobs) dans le _Guide de configuration_.
 
 ## Configurer les tâches cron
 
@@ -39,10 +39,10 @@ La propriété `crons` décrit les processus qui sont déclenchés selon un plan
 
 - `spec` : expression cron utilisée pour la planification.
 - `cmd` : commande à exécuter sur `start` et `stop`.
-- `shutdown_timeout`—(_Facultatif_) Si une tâche cron est annulée, il s&#39;agit du nombre de secondes après lequel un signal SIGKILL est envoyé pour arrêter la tâche ou le processus. La valeur par défaut est de 10 secondes.
-- `timeout`—(_Facultatif_) Durée maximale pendant laquelle une tâche cron peut s’exécuter avant la temporisation. La valeur par défaut est la valeur maximale autorisée de 86400 secondes (24 heures).
+- `shutdown_timeout`—(_Facultatif_) Si une tâche cron est annulée, il s’agit du nombre de secondes après lequel un signal SIGKILL est envoyé pour arrêter la tâche ou le processus. La valeur par défaut est de 10 secondes.
+- `timeout`—(_Facultatif_) Durée maximale pendant laquelle une tâche cron peut s’exécuter avant l’expiration du délai. La valeur par défaut est la valeur maximale autorisée de 86400 secondes (24 heures).
 
-Par défaut, chaque projet cloud Commerce présente la configuration de `crons` par défaut suivante dans le fichier `.magento.app.yaml` :
+Par défaut, chaque projet cloud Commerce comporte la configuration `crons` suivante par défaut dans le fichier `.magento.app.yaml` :
 
 ```yaml
 crons:
@@ -51,17 +51,17 @@ crons:
         cmd: "php bin/magento cron:run"
 ```
 
-Si votre projet nécessite des tâches cron personnalisées, vous pouvez les ajouter à la configuration `crons` par défaut. Voir [&#x200B; Création d’une tâche cron &#x200B;](#build-a-cron-job).
+Si votre projet nécessite des tâches cron personnalisées, vous pouvez les ajouter à la configuration `crons` par défaut. Voir [Créer une tâche cron](#build-a-cron-job).
 
 ### `crontab`
 
-Adobe Commerce a ajouté une option de configuration auto-crons uniquement aux projets Pro pour prendre en charge la configuration de `crons` en libre-service dans les environnements d’évaluation et de production. Si cette option est activée, vous pouvez utiliser `crontab` pour passer en revue la configuration cron. Cette option n’est _pas_ disponible avec les projets de démarrage.
+Adobe Commerce a ajouté une option de configuration auto-crons uniquement aux projets Pro pour prendre en charge la configuration en libre-service `crons` dans les environnements d’évaluation et de production. Si cette option est activée, vous pouvez utiliser `crontab` pour passer en revue la configuration cron. _non_ disponible avec les projets de démarrage.
 
-Bien que vous puissiez utiliser `crontab` pour passer en revue la configuration sur les projets Pro, Adobe Commerce n’utilise pas `crontab` pour exécuter des tâches cron pour les sites déployés sur l’infrastructure cloud.
+Bien que vous puissiez utiliser `crontab` pour passer en revue la configuration sur les projets Pro, Adobe Commerce n’utilise pas `crontab` pour exécuter les tâches cron pour les sites déployés sur l’infrastructure cloud.
 
-**Pour vérifier la configuration cron sur les environnements Pro** :
+**Pour passer en revue la configuration cron sur les environnements Pro** :
 
-1. Utilisez [SSH](../development/secure-connections.md#use-an-ssh-command) pour vous connecter à l’environnement distant.
+1. Utilisez [SSH](../development/secure-connections.md#use-an-ssh-command) pour vous connecter à l&#39;environnement distant.
 
 1. Répertoriez les processus cron planifiés.
 
@@ -71,7 +71,7 @@ Bien que vous puissiez utiliser `crontab` pour passer en revue la configuration 
 
    >[!NOTE]
    >
-   >Si la commande `crontab -l` renvoie une erreur `Command not found` (dans les environnements d’évaluation et de production Pro uniquement), vous devez [Envoyer un ticket d’assistance Adobe Commerce](https://experienceleague.adobe.com/fr/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket) pour activer l’option de configuration en libre-service auto-crons sur votre projet.
+   >Si la commande `crontab -l` renvoie une erreur `Command not found` (dans les environnements d’évaluation et de production Pro uniquement), vous devez [envoyer un ticket d’assistance Adobe Commerce](https://experienceleague.adobe.com/fr/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket) pour activer l’option de configuration en libre-service auto-crons sur votre projet.
 
 L’exemple suivant illustre la sortie `crontab` pour un environnement qui ne dispose que de la configuration `crons` par défaut :
 
@@ -88,11 +88,11 @@ MAILTO=""
 
 ## Création d’une tâche cron
 
-Une tâche cron inclut la spécification de planification et de minutage, ainsi que la commande à exécuter à l’heure planifiée. Pour les environnements Starter et Pro `integration`, l’intervalle minimum est d’une fois toutes les cinq minutes. Pour les environnements d’évaluation et de production Pro, l’intervalle minimum est d’une fois par minute. Sur Adobe Commerce sur les infrastructures cloud, vous ajoutez des tâches cron personnalisées au fichier `.magento.app.yaml` dans la section `crons` . Le format général est `spec` pour la planification et `cmd` pour spécifier la commande ou le script personnalisé à exécuter.
+Une tâche cron inclut la spécification de planification et de minutage, ainsi que la commande à exécuter à l’heure planifiée. Pour les environnements Starter et Pro `integration`, l’intervalle minimum est d’une fois toutes les cinq minutes. Pour les environnements d’évaluation et de production Pro, l’intervalle minimum est d’une fois par minute. Sur Adobe Commerce sur les infrastructures cloud, vous ajoutez des tâches cron personnalisées au fichier `.magento.app.yaml` dans la section `crons`. Le format général est `spec` pour la planification et `cmd` pour spécifier la commande ou le script personnalisé à exécuter.
 
 ### Spécification
 
-Adobe Commerce utilise une expression à cinq valeurs pour une spécification de `crons` (spec) : `* * * * *`
+Adobe Commerce utilise une expression à cinq valeurs pour une spécification `crons` (spécification) : `* * * * *`
 
 1. Minute (0 à 59) Pour tous les environnements Starter et Pro, la fréquence minimale prise en charge pour les tâches cron est de cinq minutes. Vous devrez peut-être configurer les paramètres dans votre administrateur.
 2. Heure (0 à 23)
@@ -103,19 +103,19 @@ Adobe Commerce utilise une expression à cinq valeurs pour une spécification de
 Voici quelques exemples :
 
 - `00 */3 * * *` s’exécute toutes les trois heures à la première minute (12 h, 3 h et 6 h)
-- `20 */8 * * *` s’exécute toutes les 8 heures à la minute 20 (12 h 20, 8 h 20 et 16 h 20)
-- `00 00 * * *` fonctionne une fois par jour à minuit
-- `00 * * * 1` fonctionne une fois par semaine le lundi à minuit.
+- `20 */8 * * *` s’exécute toutes les 8 heures à la minute 20 (12 h 20, 8 h 20, 16 h 20).
+- `00 00 * * *` s&#39;exécute une fois par jour à minuit
+- `00 * * * 1` s&#39;exécute une fois par semaine le lundi à minuit.
 
 >[!NOTE]
 >
->L’heure de `crons` spécifiée dans le fichier `.magento.app.yaml` est basée sur le fuseau horaire du serveur et non sur celui spécifié dans les valeurs de configuration du magasin dans la base de données.
+>L’heure `crons` spécifiée dans le fichier `.magento.app.yaml` est basée sur le fuseau horaire du serveur, et non sur celui spécifié dans les valeurs de configuration du magasin dans la base de données.
 
 Lorsque vous déterminez la planification, tenez compte du temps nécessaire pour terminer la tâche. Par exemple, si vous exécutez une tâche toutes les trois heures et que son exécution dure 40 minutes, vous pouvez envisager de modifier la durée planifiée.
 
 ### Commande
 
-Le `cmd` spécifie la commande ou le script personnalisé à exécuter. Le format du script de commande peut inclure les éléments suivants :
+`cmd` spécifie la commande ou le script personnalisé à exécuter. Le format du script de commande peut inclure les éléments suivants :
 
 ```text
 <path-to-php-binary> <project-dir>/<script-command>
@@ -129,11 +129,11 @@ crons:
     cmd: "/usr/bin/php /app/abc123edf890/bin/magento export:start catalog_category_product"
 ```
 
-Dans cet exemple, `<path-to-php-binary>` est `/usr/bin/php`. Le répertoire d’installation, qui comprend l’ID de projet, est `/app/abc123edf890/bin/magento` et l’action de script est `export:start catalog_category_product`.
+Dans cet exemple, `<path-to-php-binary>` est `/usr/bin/php`. Le répertoire d&#39;installation, qui inclut l&#39;ID de projet, est `/app/abc123edf890/bin/magento` et l&#39;action de script est `export:start catalog_category_product`.
 
 ### Ajouter des tâches cron personnalisées à votre projet
 
-Sur la plateforme d’Adobe Commerce sur l’infrastructure cloud, vous pouvez ajouter des personnalisations à la section `crons` du fichier [`.magento.app.yaml`](../application/configure-app-yaml.md).
+Sur la plateforme Adobe Commerce sur l’infrastructure cloud, vous pouvez ajouter des personnalisations à la section `crons` du fichier [`.magento.app.yaml`](../application/configure-app-yaml.md).
 
 >[!NOTE]
 >
@@ -143,9 +143,9 @@ Dans les projets Adobe Commerce Pro, la fonction [auto-crons](#set-up-cron-jobs)
 
 **Pour ajouter des tâches cron personnalisées** :
 
-1. Dans votre environnement de développement local, modifiez le fichier `.magento.app.yaml` dans le répertoire `/app` d’Adobe Commerce.
+1. Dans votre environnement de développement local, modifiez le fichier `.magento.app.yaml` dans le répertoire Adobe Commerce `/app`.
 
-1. Dans la section `crons` , ajoutez votre personnalisation à l’aide du format suivant :
+1. Dans la section `crons`, ajoutez votre personnalisation à l’aide du format suivant :
 
    ```yaml
    crons:
@@ -157,7 +157,7 @@ Dans les projets Adobe Commerce Pro, la fonction [auto-crons](#set-up-cron-jobs)
            cmd: "<schedule_command>"
    ```
 
-   Dans l’exemple suivant, la tâche `productcatalog` exporte le catalogue de produits toutes les huit heures, 20 minutes après l’heure.
+   Dans l&#39;exemple suivant, la tâche `productcatalog` exporte le catalogue de produits toutes les huit heures, 20 minutes après l&#39;heure.
 
    ```yaml
    crons:
@@ -177,11 +177,11 @@ Dans les projets Adobe Commerce Pro, la fonction [auto-crons](#set-up-cron-jobs)
 
 ### Mettre à jour les traitements cron
 
-Pour ajouter, supprimer ou mettre à jour une tâche personnalisée, modifiez la configuration dans la section `crons` du fichier `.magento.app.yaml`. Ensuite, testez les mises à jour dans l’environnement de `integration` distant avant d’envoyer les modifications aux environnements d’évaluation et de production.
+Pour ajouter, supprimer ou mettre à jour une tâche personnalisée, modifiez la configuration dans la section `crons` du fichier `.magento.app.yaml`. Ensuite, testez les mises à jour dans l’environnement distant `integration` avant d’envoyer les modifications aux environnements d’évaluation et de production.
 
 ## Désactiver les tâches cron
 
-Vous pouvez désactiver manuellement les tâches cron avant d’effectuer des tâches de maintenance telles que la réindexation ou le nettoyage du cache pour éviter des problèmes de performances. Vous pouvez utiliser la `cron:disable` de commande de l’interface de ligne de commande `ece-tools` pour désactiver toutes les tâches cron et arrêter tous les processus cron actifs.
+Vous pouvez désactiver manuellement les tâches cron avant d’effectuer des tâches de maintenance telles que la réindexation ou le nettoyage du cache pour éviter des problèmes de performances. Vous pouvez utiliser la commande `cron:disable` de l’interface de ligne de commande `ece-tools` pour désactiver toutes les tâches cron et arrêter tous les processus cron actifs.
 
 **Pour désactiver les tâches cron** :
 
@@ -207,7 +207,7 @@ Vous pouvez désactiver manuellement les tâches cron avant d’effectuer des t�
 
 ## Résolution des problèmes liés aux tâches cron
 
-Adobe a mis à jour le package Adobe Commerce sur l’infrastructure cloud afin d’optimiser le traitement cron sur la plateforme Adobe Commerce sur l’infrastructure cloud et de résoudre les problèmes liés à cron. Si vous rencontrez des problèmes lors du traitement de cron, assurez-vous que votre projet utilise la version la plus récente du package `ece-tools`. Voir [Mise à jour des outils CEE](../dev-tools/update-package.md).
+Adobe a mis à jour le package Adobe Commerce sur l’infrastructure cloud afin d’optimiser le traitement cron sur la plateforme Adobe Commerce sur l’infrastructure cloud et de résoudre les problèmes liés à cron. Si vous rencontrez des problèmes lors du traitement de cron, assurez-vous que votre projet utilise la version la plus récente du package `ece-tools`. Voir [Mise à jour des outils ECE](../dev-tools/update-package.md).
 
 Vous pouvez consulter les informations de traitement cron dans les fichiers journaux au niveau de l’application pour chaque environnement. Voir [Journaux d’application](../test/log-locations.md#application-logs).
 
